@@ -33,19 +33,14 @@
   "bugs": {
     "url": "https://github.com/bhargav-bkpatel/sanity-plugin-seo/issues"
   },
+  "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
       "source": "./src/index.ts",
-      "import": "./dist/index.esm.js",
-      "require": "./dist/index.js",
-      "default": "./dist/index.esm.js"
+      "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
-  "module": "./dist/index.esm.js",
-  "source": "./src/index.ts",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -54,23 +49,23 @@
     "v2-incompatible.js"
   ],
   "scripts": {
-    "build": "run-s clean && plugin-kit verify-package --silent && pkg-utils build --strict && pkg-utils --strict",
+    "build": "run-s clean && plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
     "clean": "rimraf dist",
     "format": "prettier --write --cache --ignore-unknown .",
     "link-watch": "plugin-kit link-watch",
     "lint": "eslint .",
-    "prepublishOnly": "run-s build",
+    "prepublishOnly": "npm run build",
     "watch": "pkg-utils watch --strict",
     "test": "jest"
   },
   "dependencies": {
+    "@sanity/ui": "^2.16 || ^3 || ^4",
     "@supabase/supabase-js": "^2.108.2"
   },
   "devDependencies": {
     "@sanity/eslint-config-studio": "^3.0.1",
-    "@sanity/pkg-utils": "^3.0.0",
-    "@sanity/plugin-kit": "^3.1.10",
-    "@sanity/ui": "^3.1.11",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.0.0",
     "@types/jest": "^29.5.10",
     "@types/react": "^19.0.0",
     "@typescript-eslint/eslint-plugin": "^6.7.5",
@@ -98,37 +93,37 @@
     "postcss": "^8.4.16",
     "prettier": "3.0.3",
     "prettier-plugin-packagejson": "^2.4.6",
-    "react": "^19.2.2",
-    "react-dom": "^19.2.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-is": "^19.2.2",
     "rimraf": "^5.0.5",
-    "sanity": "^5.0.0",
-    "styled-components": "^6.1.15",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
     "ts-jest": "^29.1.1",
-    "typescript": "^5.2.2"
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "@sanity/ui": "^2.16 || ^3 || ^4",
-    "react": "^18 || ^19",
-    "react-dom": "^18 || ^19",
-    "sanity": "^3 || ^4 || ^5 || ^6",
-    "styled-components": "^6"
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0",
+    "styled-components": "^6.1.15"
   },
   "sanityPlugin": {
     "verifyPackage": {
-      "nodeEngine": false,
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false,
       "sanityV2Json": false
     }
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "publishConfig": {
-    "access": "public"
-  },
-  "peerDependenciesMeta": {
-    "@sanity/ui": {
-      "optional": true
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
     }
   }
 }

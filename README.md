@@ -8,10 +8,8 @@
 
 **Sanity Studio Compatibility:**
 
-[![Sanity V3](https://img.shields.io/badge/Sanity%20V3-supported-4e5452?style=flat)](https://www.sanity.io/)
-[![Sanity V4](https://img.shields.io/badge/Sanity%20V4-supported-4e5452?style=flat)](https://www.sanity.io/)
-[![Sanity V5](https://img.shields.io/badge/Sanity%20V5-supported-4e5452?style=flat)](https://www.sanity.io/)
 [![Sanity V6](https://img.shields.io/badge/Sanity%20V6-supported-4e5452?style=flat)](https://www.sanity.io/)
+[![Sanity V7](https://img.shields.io/badge/Sanity%20V7-supported-4e5452?style=flat)](https://www.sanity.io/)
 
 **Framework Support:**
 
@@ -92,7 +90,7 @@ yarn add sanity-plugin-seo    # or
 pnpm add sanity-plugin-seo
 ```
 
-**Compatibility:** Sanity Studio v3, v4, v5 and v6, React 18 or 19. The plugin uses your Studio's own `@sanity/ui`
+**Compatibility:** Sanity Studio v6 (6.27 or later) and v7, React 19.2 or later. The plugin uses your Studio's own `@sanity/ui`
 (2.16, 3 or 4), so there is nothing extra to install.
 
 > **New in 1.4.7:** Sanity Studio v6 support. Upgrade with `npm install sanity-plugin-seo@latest`.

@@ -1,33 +1,32 @@
 {
   "compilerOptions": {
     "target": "esnext",
-    "emitDeclarationOnly": true,
-    "downlevelIteration": true,
+    "noEmit": true,
     "declaration": true,
     "allowSyntheticDefaultImports": true,
     "rootDir": ".",
     "lib": ["dom", "dom.iterable", "esnext"],
+    "types": ["jest"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "node",
+    "module": "preserve",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noImplicitAny": false,
-    "jsx": "preserve",
-    "baseUrl": ".",
+    "jsx": "react-jsx",
     "outDir": "dist",
     "paths": {
-      "@components/*": ["src/components/*"],
-      "@schemas/*": ["src/schemas/*"],
-      "@patterns/*": ["src/patterns/*"],
-      "@utils/*": ["src/utils/*"]
+      "@components/*": ["./src/components/*"],
+      "@schemas/*": ["./src/schemas/*"],
+      "@patterns/*": ["./src/patterns/*"],
+      "@utils/*": ["./src/utils/*"]
     },
     "incremental": true
   },
-  "include": ["./src", "./package.config.ts", "./.eslintrc.js", "./test", "./api"],
+  "include": ["./src", "./package.config.ts", "./.eslintrc.cjs", "./test", "./api"],
   "exclude": ["node_modules"]
 }

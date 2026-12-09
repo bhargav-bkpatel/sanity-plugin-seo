@@ -1,5 +1,5 @@
-import React, { useMemo, useCallback } from "react";
-import { ObjectInputProps, PatchEvent, set, MemberField } from "sanity";
+import React, { lazy, Suspense, useMemo, useCallback } from "react";
+import { ObjectInputProps, PatchEvent, set } from "sanity";
 import { Box, Flex } from "@sanity/ui";
 import AIKeywordsSection from "./AIKeywordsSection";
 import { computeSEOScore } from "../utils/seoScore";
@@ -10,6 +10,12 @@ import SERPPreview from "./pro/SERPPreview";
 import AdvancedValidation from "./pro/AdvancedValidation";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+
+const MemberField = lazy(() =>
+  import("sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy").then((m) => ({
+    default: m.MemberField,
+  })),
+);
 
 const HR = () => (
   <Box style={{ borderTop: "1px solid var(--card-border-color)", margin: "4px 0" }} />
@@ -73,13 +79,15 @@ const SEOMetaFieldsWrapper = ({
         (isAllFields || activeGroup === "basic") && (
           <>
             <HR />
-            <MemberField
-              member={nofollowMember}
-              renderInput={props.renderInput}
-              renderField={props.renderField}
-              renderItem={props.renderItem}
-              renderPreview={props.renderPreview}
-            />
+            <Suspense fallback={null}>
+              <MemberField
+                member={nofollowMember}
+                renderInput={props.renderInput}
+                renderField={props.renderField}
+                renderItem={props.renderItem}
+                renderPreview={props.renderPreview}
+              />
+            </Suspense>
           </>
         )}
 
