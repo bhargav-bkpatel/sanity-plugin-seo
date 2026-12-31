@@ -64,13 +64,13 @@
     "test": "jest"
   },
   "dependencies": {
+    "@sanity/ui": "^3",
     "@supabase/supabase-js": "^2.108.2"
   },
   "devDependencies": {
     "@sanity/eslint-config-studio": "^3.0.1",
     "@sanity/pkg-utils": "^3.0.0",
     "@sanity/plugin-kit": "^3.1.10",
-    "@sanity/ui": "^3.1.11",
     "@types/jest": "^29.5.10",
     "@types/react": "^19.0.0",
     "@typescript-eslint/eslint-plugin": "^6.7.5",
@@ -98,26 +98,26 @@
     "postcss": "^8.4.16",
     "prettier": "3.0.3",
     "prettier-plugin-packagejson": "^2.4.6",
-    "react": "^19.2.2",
-    "react-dom": "^19.2.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-is": "^19.2.2",
     "rimraf": "^5.0.5",
-    "sanity": "^5.0.0",
-    "styled-components": "^6.1.15",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
     "ts-jest": "^29.1.1",
     "typescript": "^5.2.2"
   },
   "peerDependencies": {
-    "@sanity/ui": "^2.16 || ^3 || ^4",
     "react": "^18 || ^19",
     "react-dom": "^18 || ^19",
-    "sanity": "^3 || ^4 || ^5 || ^6",
+    "sanity": "^3 || ^4 || ^5 || ^6 || ^7",
     "styled-components": "^6"
   },
   "sanityPlugin": {
     "verifyPackage": {
       "nodeEngine": false,
-      "sanityV2Json": false
+      "sanityV2Json": false,
+      "tsconfig": false
     }
   },
   "engines": {
@@ -125,10 +125,5 @@
   },
   "publishConfig": {
     "access": "public"
-  },
-  "peerDependenciesMeta": {
-    "@sanity/ui": {
-      "optional": true
-    }
   }
 }
