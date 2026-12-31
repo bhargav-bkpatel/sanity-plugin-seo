@@ -1,5 +1,5 @@
 import React, { useMemo, useCallback } from "react";
-import { ObjectInputProps, PatchEvent, set, MemberField } from "sanity";
+import { ObjectInputProps, PatchEvent, set } from "sanity";
 import { Box, Flex } from "@sanity/ui";
 import AIKeywordsSection from "./AIKeywordsSection";
 import { computeSEOScore } from "../utils/seoScore";
@@ -73,13 +73,14 @@ const SEOMetaFieldsWrapper = ({
         (isAllFields || activeGroup === "basic") && (
           <>
             <HR />
-            <MemberField
-              member={nofollowMember}
-              renderInput={props.renderInput}
-              renderField={props.renderField}
-              renderItem={props.renderItem}
-              renderPreview={props.renderPreview}
-            />
+            {/* No groups and only this field's value, so the group tabs and any
+                unknown-field warning aren't rendered a second time */}
+            {renderDefault({
+              ...props,
+              members: [nofollowMember],
+              groups: [],
+              value: { nofollowAttributes: value?.nofollowAttributes },
+            })}
           </>
         )}
 
